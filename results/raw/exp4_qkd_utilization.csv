@@ -1,0 +1,6 @@
+network_size,generated_qkd_entropy_bits,proposed_used_qkd_entropy_bits,naive_used_qkd_entropy_bits
+20,2280.206,2027.541,2182.222
+40,5222.143,4606.209,4848.143
+60,9194.127,7821.132,8535.544
+80,13895.189,11553.01,13318.644
+100,18580.573,15627.913,17442.126

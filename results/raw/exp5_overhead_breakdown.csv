@@ -1,0 +1,5 @@
+component,mean_ms
+Classical Handshake,6.668721398468725
+PQC Handshake,7.911433643737247
+QKD Retrieval,3.6827775092037087
+Key Combiner / KDF,0.30405417344360536

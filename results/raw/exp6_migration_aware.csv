@@ -1,0 +1,7 @@
+scenario,session_success_rate,effective_security_resilience
+"Baseline Hybrid
+(Classical+PQC)",1.0,0.95
+"Partial / Intermittent
+QKD Availability",1.0,0.9590666666666667
+"QKD-Enhanced Hybrid
+(Classical+PQC+QKD)",1.0,0.9674666666666667

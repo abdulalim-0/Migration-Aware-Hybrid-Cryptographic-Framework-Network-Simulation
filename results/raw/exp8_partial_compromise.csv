@@ -1,0 +1,41 @@
+scenario,scheme,nsri_mean,nsri_std,nsri_ci95,secure_fraction
+None compromised,Classical,0.72,0.0,0.0,1.0
+None compromised,PQC,0.93,0.0,0.0,1.0
+None compromised,QKD,0.97,0.0,0.0,1.0
+None compromised,Proposed Hybrid,0.99,0.0,0.0,1.0
+None compromised,Naive Hybrid,0.97,0.0,0.0,1.0
+Classical broken,Classical,0.0,0.0,0.0,0.0
+Classical broken,PQC,0.93,0.0,0.0,1.0
+Classical broken,QKD,0.97,0.0,0.0,1.0
+Classical broken,Proposed Hybrid,0.9702,0.0,0.0,1.0
+Classical broken,Naive Hybrid,0.7313,0.3733,0.0103,0.7934
+PQC broken,Classical,0.72,0.0,0.0,1.0
+PQC broken,PQC,0.0,0.0,0.0,0.0
+PQC broken,QKD,0.97,0.0,0.0,1.0
+PQC broken,Proposed Hybrid,0.9702,0.0,0.0,1.0
+PQC broken,Naive Hybrid,0.7402,0.3667,0.0102,0.803
+QKD unavailable,Classical,0.72,0.0,0.0,1.0
+QKD unavailable,PQC,0.93,0.0,0.0,1.0
+QKD unavailable,QKD,0.0,0.0,0.0,0.0
+QKD unavailable,Proposed Hybrid,0.9702,0.0,0.0,1.0
+QKD unavailable,Naive Hybrid,0.7397,0.3669,0.0102,0.8026
+Classical+PQC broken,Classical,0.0,0.0,0.0,0.0
+Classical+PQC broken,PQC,0.0,0.0,0.0,0.0
+Classical+PQC broken,QKD,0.97,0.0,0.0,1.0
+Classical+PQC broken,Proposed Hybrid,0.9603,0.0,0.0,1.0
+Classical+PQC broken,Naive Hybrid,0.3154,0.3577,0.0099,0.4378
+Classical+QKD unavail.,Classical,0.0,0.0,0.0,0.0
+Classical+QKD unavail.,PQC,0.93,0.0,0.0,1.0
+Classical+QKD unavail.,QKD,0.0,0.0,0.0,0.0
+Classical+QKD unavail.,Proposed Hybrid,0.9504,0.0,0.0,1.0
+Classical+QKD unavail.,Naive Hybrid,0.3087,0.357,0.0099,0.4282
+PQC+QKD unavail.,Classical,0.72,0.0,0.0,1.0
+PQC+QKD unavail.,PQC,0.0,0.0,0.0,0.0
+PQC+QKD unavail.,QKD,0.0,0.0,0.0,0.0
+PQC+QKD unavail.,Proposed Hybrid,0.9306,0.0,0.0,1.0
+PQC+QKD unavail.,Naive Hybrid,0.3039,0.3562,0.0099,0.4216
+All broken,Classical,0.0,0.0,0.0,0.0
+All broken,PQC,0.0,0.0,0.0,0.0
+All broken,QKD,0.0,0.0,0.0,0.0
+All broken,Proposed Hybrid,0.0,0.0,0.0,0.0
+All broken,Naive Hybrid,0.0,0.0,0.0,0.0
