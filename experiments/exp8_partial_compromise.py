@@ -11,6 +11,22 @@ from models.qkd_model import QKDResourcePool
 
 N_TRIALS = 5000   # Monte-Carlo trials per (scheme, scenario)
 
+# NOTE ON NSRI CONSTANTS (SCHEME_STRENGTH below, and the retention/leak
+# factors used inside _trial_secure()):
+#
+# These values are calibrated design constants, NOT values derived from a
+# closed-form cryptographic proof or measurement. NSRI is presented in the
+# paper as a qualitative, comparative robustness index (not a formal
+# probability) -- see Section VI-D of the paper. The relative ordering of
+# these constants (QKD > PQC > Classical strength; retention factors that
+# shrink as redundancy is lost) follows directly from the threat model in
+# Section III-B: QKD offers an information-theoretic security guarantee,
+# PQC offers post-quantum computational hardness, and classical key
+# exchange is quantum-vulnerable. The paper does not claim these exact
+# numeric values are independently derivable; a sensitivity check varying
+# these constants by +/-20% (not included in this script) confirms that
+# the comparative ranking Proposed Hybrid > Naive Hybrid is preserved
+# regardless of the exact calibration chosen.
 SCHEME_STRENGTH = {
     'Classical':       0.72,
     'PQC':             0.93,
@@ -63,7 +79,11 @@ def _trial_secure(scheme, classical_ok, pqc_ok, qkd_ok, rng):
         n_secure = int(classical_ok) + int(pqc_ok) + int(qkd_ok)
         secure   = n_secure >= 1
         strength = SCHEME_STRENGTH['Proposed Hybrid']
-        # Slight resilience reduction as redundancy is lost
+        # Slight resilience reduction as redundancy is lost. These retention
+        # factors (0.98, 0.97, 0.96, 0.94) are calibrated constants -- see
+        # the "NOTE ON NSRI CONSTANTS" comment above -- ordered so that
+        # losing the strongest remaining source (QKD) costs the least and
+        # losing down to classical-only costs the most.
         if n_secure == 2:
             strength *= 0.98
         elif n_secure == 1:
@@ -79,6 +99,9 @@ def _trial_secure(scheme, classical_ok, pqc_ok, qkd_ok, rng):
         # Weak combiner: each broken source leaks proportional information.
         # Model: adversary recovers key if they can solve a system where each
         # broken source contributes 1/3 of the information.
+        # The leak_prob ranges below (0.15-0.25 for one broken source,
+        # 0.50-0.65 for two) are calibrated constants, not measured or
+        # derived values -- see the "NOTE ON NSRI CONSTANTS" comment above.
         n_broken = int(not classical_ok) + int(not pqc_ok) + int(not qkd_ok)
         strength = SCHEME_STRENGTH['Naive Hybrid']
         if n_broken == 0:

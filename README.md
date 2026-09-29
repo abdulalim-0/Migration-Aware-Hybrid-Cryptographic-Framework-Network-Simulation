@@ -1,14 +1,10 @@
 # A Migration-Aware Hybrid Cryptographic Framework With Adaptive Fallback— Simulation Code
 
-[![Python 3.9+](https://img.shields.io/badge/python-3.9%2B-blue.svg)](https://www.python.org/)
-[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
-[![Paper: IEEE TQE](https://img.shields.io/badge/Paper-IEEE%20TQE-orange.svg)](#citation)
-[![Reproducible](https://img.shields.io/badge/Reproducible-Yes%20(seed%3D42)-brightgreen.svg)](#reproducibility)
 
 > **Simulation source code for the paper:**
 >
 > *"A Migration-Aware Hybrid Cryptographic Framework With Adaptive Fallback for Classical, Post-Quantum, and Quantum Key Distribution Security"*
-> — Submitted to **IEEE Transactions on Quantum Engineering (IEEE TQE)**
+
 
 ---
 
@@ -184,16 +180,15 @@ The simulator supports the following operational modes, corresponding to the bas
 
 | Configuration | NSRI |
 |---------------|------|
-| Classical only | 0.20 |
+| Classical only | 0.72 |
 | PQC only | 0.93 |
 | QKD only (QKD available) | 0.97 |
 | QKD only (QKD unavailable) | 0.00 |
-| **Proposed Hybrid (all three active)** | **0.99** |
-| Proposed Hybrid (fallback: Classical+PQC) | 0.95 |
-| Naïve Hybrid (QKD active) | 0.96 |
-| Naïve Hybrid (QKD unavailable) | 0.89 |
+| **Proposed Hybrid (all three active, no compromise)** | **0.99** |
+| Proposed Hybrid (fallback: Classical+PQC, QKD not used) | 0.95 |
+| Naïve Hybrid (all three active, no compromise) | 0.97 |
 
-NSRI is a comparative architectural robustness indicator, not a formal cryptographic proof. It reflects the security coverage provided by the active combination of cryptographic sources under the defined threat model.
+NSRI is a comparative architectural robustness indicator, not a formal cryptographic proof. It reflects the security coverage provided by the active combination of cryptographic sources under the defined threat model. These values are calibrated design constants consistent with the qualitative security ordering QKD > PQC > Classical (see comments in `experiments/exp8_partial_compromise.py`), not derived security bounds. NSRI under partial-compromise scenarios (single- and dual-source failures) depends on *which specific source* is compromised and is reported separately in [Experiment 8](#experiment-8-security-resilience-under-partial-compromise) below.
 
 ---
 
@@ -245,6 +240,13 @@ To modify parameters, edit `config.py` directly. All experiments read parameters
 ---
 
 ## Installation
+
+### Clone the Repository
+
+```bash
+git clone https://github.com/meetabdulalim/Migration-Aware-Hybrid-Cryptographic-Framework-Network-Simulation.git
+cd Migration-Aware-Hybrid-Cryptographic-Framework-Network-Simulation
+```
 
 ### Requirements
 
@@ -373,7 +375,7 @@ The KDF/combiner logic contributes only 0.30 ms. The overhead originates from th
 |-----------------|:--------------------:|:----:|
 | Baseline Hybrid (Classical+PQC) | 100% | 0.950 |
 | Partial/Intermittent QKD | 100% | 0.959 |
-| QKD-Enhanced Hybrid | 85% | 100% | 0.967 |
+| QKD-Enhanced Hybrid | 100% | 0.967 |
 
 100% session continuity is maintained across all migration phases. Security resilience increases progressively as QKD infrastructure expands.
 
